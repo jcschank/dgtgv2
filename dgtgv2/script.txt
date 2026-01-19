@@ -1,0 +1,69 @@
+/* This script allows the user to perform parameter sweep of up to 3 parameters in a simulation
+session. To sweep a parameter for two or more values, simply list the values after the parameter
+as illustrated below:
+
+public double x = 2, 3.1, 4.2, 5;
+
+As mentioned aboveUp to 3 parameters can be swept in a single session, e.g.:
+
+public double x = 2.7, 3.1;
+public int y = 1, 2, 3;
+public boolean z = true, false;
+
+An x X y X z Cartisian crossproduct table is generated for conducting the parameter sweep:
+
+public double x = 2.7,  2.7,  2.7,  2.7,  2.7,  2,7,  3.1,  3.1,  3.1,  3.1,  3.1,  3.1;
+public int y =    1,    1,    2,    2,    3,    3,    1,    1,    2,    2,    3,    3;
+public boolean z =true, false,true, false,true, false,true, false,true, false,true, false;
+
+The table is generated from the first three parameters encountered with more than one value.
+After 3 parameters are encountered with more than one value, subsequent parameters with more than
+one value are ignored.*/
+
+/* parameters */
+public boolean gameDG = true,false; //if false then TG
+public String simulationName = ALLOFFERS;// ALLOFFERS (0),SELF_EQ (1), GENEROUS (2), SEG (3);
+public boolean randomStrategies = false;//within in a simulation, if true, strategies are selected randomly, else all start
+public boolean ibi = true;
+public int n = 10000;
+public int maxN = 10000;
+public int groups = 1000;
+public int maxGroupSize = 20;
+public int gridWidth = 250;
+public int gridHeight = 250;
+public double resourceEndowmentSD = 0.5;//% of the resource Endowment
+public double baseResourceEndowment = 5.0;
+public double percentBaseResourceEndowment = 1.0;//% reduction of Endowment
+public double globalGroupDispersion = 0.1;
+public double dispersalRate = 0.1;
+public double averageAbility = 0.5;//I.e. the probability of obtaining a resource on each time step
+public double abilitySD = 0.1; //I.e., standard deviation in ability
+
+
+/* Sweep */
+public double ibiTau = 25, 100, 300, 500;
+public boolean sex = true, true, true, true, true, true, true, true, true, true;//sexual reproduction
+
+
+/* fixed parameters */
+public double age_ibiTau_multiplier = 4.0;//average age is ibiTau * age_ibiTau_multiplier
+public int n_intervals = 20; //even number
+public int recipients = 1;
+public int dictators = 1;
+public int groupRadius = 1;
+public int dispersalRadius = 1;
+public int minGroupSize = 2;
+public double mutationRate = 0.01;
+public double sdAge = 0.1;
+
+
+/*simulation parameters */
+public int rejectionSampleSize = 1000;// sample size for rejection observations
+public int samplingInterFactor = 10; //multiplied by average age
+public int generations = 1000;//number of generations the simuation run * average age
+public int burinGenerations = 900;//number of burnin generations * average age
+public boolean paramSweeps = true;
+public int simNumber = 1;
+public double scheduleTimeInterval = 1.0;
+public boolean closeProgramAtend = true;
+public boolean dynamicColorGroup = false;//if true, groups are dynamically colored on birth, death, dispersion
